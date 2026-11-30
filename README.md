@@ -17,3 +17,23 @@ I learned that `flutter doctor` is the main tool for checking the setup, that it
 
 **5. What practices will you follow to make future Flutter development easier?**
 I will run `flutter doctor` right after installing, set up Android Studio and the `ANDROID_HOME` variable early, keep Flutter updated, read the official setup guide before troubleshooting, and keep my project folders organized.
+
+# Lab Activity 0B: Discussion
+
+**1. Your experience creating and running your first Flutter application**
+I used VS Code's Flutter: Create New Project command, chose the Empty Application template, and named the app ulzame_mobprog inside the folder ulzame_mobprogAY2627. I opened lib/main.dart, selected Chrome (web-javascript) as the device, and ran the app with Run/Debug. It launched in Chrome at localhost and displayed "Hello World!" with the DEBUG banner.
+
+**2. Challenges with dependencies, SDK configuration, or device selection**
+The main challenge was the incomplete Android and Windows toolchain setup. No Android emulator or physical device was ready, so I was limited to Chrome and the Windows desktop target.
+
+**3. Errors encountered and troubleshooting steps performed**
+flutter doctor reported two issues: the Android cmdline-tools component was missing with the Android license status unknown, and Visual Studio lacked the "Desktop development with C++" workload. Since neither affects web development, I used Chrome as my target device. I have not yet installed the Android command-line tools or accepted the licenses; I plan to install them through Android Studio and run flutter doctor --android-licenses.
+
+**4. What I learned about executing Flutter applications**
+A Flutter app starts from main() and runApp() in lib/main.dart and needs a target device. flutter doctor shows which platforms are ready, and its warnings only matter for the platform I target.
+
+**5. Best practices for future mobile development**
+Run flutter doctor before starting, set up Android Studio and ANDROID_HOME early, follow the project naming convention, keep Flutter updated, and commit and push work with an updated README.
+
+**How I verified the app was working**
+The app launched without errors in the VS Code debug session, Chrome opened at localhost showing the Hello World! screen, and the Problems panel showed 0 errors and 0 warnings.
