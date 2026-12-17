@@ -37,3 +37,13 @@ Run flutter doctor before starting, set up Android Studio and ANDROID_HOME early
 
 **How I verified the app was working**
 The app launched without errors in the VS Code debug session, Chrome opened at localhost showing the Hello World! screen, and the Problems panel showed 0 errors and 0 warnings.
+
+## Lab Activity 1: Discussion
+
+To make the news feed card dynamic, I added two parameters to `NewsFeedCard`: a boolean `hasImage` (default `false`) and an optional `String? imageUrl`. The screen only passes data, so the same reusable widget serves both text-only posts and posts with a picture.
+
+Inside `build()`, a conditional expression checks `hasImage`. If it is `false`, the card renders only a 1-pixel `SizedBox`, so no extra blank space appears under the post text. If it is `true`, the card calls a helper method, `_postImage()`. When `imageUrl` is `null`, it returns a `Placeholder` widget as a stand-in for the picture area (Enhancement 1). Otherwise it returns `Image.network(imageUrl)` wrapped in a `ClipRRect`, with `width: double.infinity`, a height set through `ScreenUtil`, and `BoxFit.cover` so the picture fills the card on different screen sizes. The `errorBuilder` falls back to the `Placeholder` if the picture cannot load, so the layout never breaks.
+
+For Enhancement 2, I replaced the plain `Icon(Icons.person)` with a `CircleAvatar` through a small `_avatar()` helper reused in the post header and the comment box. For Enhancement 3, I replaced the `TextButton.icon` buttons with a reusable `ActionButton` widget (`widgets/action_button.dart`) that takes an icon, a label and an optional `onTap`, and uses `InkWell` so it is tappable.
+
+The app was run as a Flutter web app in Chrome, shown in mobile view.
